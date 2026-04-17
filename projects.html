@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Dana Al Rousan</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── file viewer modal ── */
+    .file-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.74);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .file-overlay.open { display: flex; }
+
+    .file-modal {
+      background: #fff;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 1020px;
+      max-height: 92vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.38);
+    }
+
+    .file-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      border-bottom: 1px solid #e2e4ea;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    .file-modal-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: .82rem;
+      font-weight: 600;
+      color: #0f1117;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .file-modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .file-modal-dl {
+      font-size: .73rem;
+      font-weight: 600;
+      color: #2d6be4;
+      border: 1px solid #2d6be4;
+      border-radius: 3px;
+      padding: 4px 10px;
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .file-modal-dl:hover { background: #2d6be4; color: #fff; }
+
+    .file-modal-close {
+      font-size: 1.1rem;
+      color: #8a909f;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background .15s, color .15s;
+      line-height: 1;
+    }
+    .file-modal-close:hover { background: #f4f5f7; color: #0f1117; }
+
+    .file-modal-body {
+      flex: 1;
+      overflow: hidden;
+      background: #f4f5f7;
+    }
+
+    .file-modal-body iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      border: none;
+      display: block;
+    }
+
+    /* notebook viewer */
+    .file-modal-body .nb-wrap {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      overflow: auto;
+      background: #fff;
+      padding: 24px 32px;
+    }
+
+    .nb-wrap pre {
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: .78rem;
+      line-height: 1.6;
+      color: #1a2035;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f8f9fb;
+      border: 1px solid #e2e4ea;
+      border-radius: 5px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .nb-cell-type {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #9099ab;
+      margin-bottom: 5px;
+    }
+
+    .nb-cell { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<!-- ── File Viewer Modal ── -->
+<div class="file-overlay" id="fileOverlay" onclick="closeModal(event)">
+  <div class="file-modal" id="fileModal">
+    <div class="file-modal-header">
+      <span class="file-modal-title" id="modalTitle"></span>
+      <div class="file-modal-actions">
+        <a class="file-modal-dl" id="modalDownload" href="#" download>Download</a>
+        <button class="file-modal-close" onclick="closeModalDirect()" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="file-modal-body" id="modalBody">
+      <!-- content injected by JS -->
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-name" href="index.html">Dana Al Rousan</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="profile.html">Research Profile</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <div class="card">
+    <h1 style="font-size:1.1rem; font-weight:700; margin-bottom:4px; letter-spacing:-.01em; color:#0f1117;">Projects</h1>
+    <p style="font-size:.84rem; color:#8a909f; margin-bottom:28px;">Computational biology, bioinformatics, and clinical AI.</p>
+
+    <!-- ── ONGOING ── -->
+    <h2 class="projects-group-heading">Ongoing projects</h2>
+
+    <!-- Project 1: RareLens -->
+    <div class="project-entry">
+      <p class="project-title">Ending the Diagnostic Odyssey: A 'Phenome-First' Approach to Early Detection of Rare Diseases using Epic Cosmos</p>
+      <p class="project-dates">March 2026 – Present</p>
+      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+        <li>Phenome-first framework leveraging Epic Cosmos (300M+ patients) to identify pre-diagnostic phenotypic signatures of rare diseases including Myeloproliferative Neoplasms and Amyloidosis.</li>
+        <li>Aims to shift from reactive diagnosis to proactive algorithmic surveillance, reducing the average 7-year diagnostic delay.</li>
+        <li>Integrates Clinical Foundation Models, UMAP clustering, and HDBSCAN to isolate latent patient risk clusters from longitudinal EHR data.</li>
+      </ul>
+      <div class="asset-links">
+        <span class="asset-link" onclick="openPDF('ppt_rarelens.pdf','RareLens — Phenome-First Rare Disease Detection (PPT)')" style="cursor:pointer;">[PPT]</span>
+        <span class="asset-link" onclick="openPDF('proposal_rarelens.pdf','RareLens — Project Proposal')" style="cursor:pointer;">[Proposal]</span>
+      </div>
+    </div>
+
+    <!-- Project 2: DKITE / NSCLC -->
+    <div class="project-entry">
+      <p class="project-title">Agentic AI: Evidence-Driven Genomic Reasoning Agent for Therapy-Resistance Inference in NSCLC</p>
+      <p class="project-dates">Spring 2026 – Present</p>
+      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+        <li>Prototype agentic RAG system linking EGFR, HER2, and MET genomic alterations to resistance mechanisms and clinical trial evidence.</li>
+        <li>Built for molecular tumor board support — advisory only, read-only retrieval, no autonomous clinical decisions.</li>
+        <li>Evaluated across safety, accuracy, groundedness, equity, robustness, and data privacy dimensions.</li>
+      </ul>
+      <div class="asset-links">
+        <span class="asset-link" onclick="openHTML('dkite_methodology.html','DKITE — Genomic Reasoning Agent for NSCLC Resistance')" style="cursor:pointer;">[DKITE Methodology]</span>
+      </div>
+    </div>
+
+    <!-- Project 3: Structural Bioinformatics -->
+    <div class="project-entry">
+      <p class="project-title">Directed Study: Structural Bioinformatics Research</p>
+      <p class="project-dates">Spring 2026 – Present</p>
+      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; list-style:disc;">
+        <li>Bioinformatics Lab of Dr. Pora Kim, UTHealth Houston.</li>
+        <li>Clinical impact inference of 1,400 human kinase fusion proteins from modeled 3D structures, integrating structural features with known oncogenic mechanisms to prioritize therapeutic candidates.</li>
+      </ul>
+    </div>
+
+    <!-- ── FINISHED ── -->
+    <h2 class="projects-group-heading">Finished projects</h2>
+
+    <!-- Project 4: MAPT -->
+    <div class="project-entry">
+      <p class="project-title">Predicting MAPT Genotype from Brain Imaging Endophenotypes</p>
+      <p class="project-dates">Fall 2025</p>
+      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+        <li>3D ResNet Convolutional Autoencoder (DeepENDOResNet) trained on OASIS-1 (1,196 scans: 635 healthy, 561 AD) to learn latent brain endophenotypes.</li>
+        <li>Identified Phenotype #108 significantly elevated in AD (mean 11.2 vs 3.4, p&lt;0.05); validated against MAPT H1/H2 haplotype expression using Allen Human Brain Atlas spatial transcriptomics.</li>
+        <li>Gene enrichment analysis identified PROS1 and A2M as top biological drivers beyond MAPT itself.</li>
+      </ul>
+      <div class="asset-links">
+        <span class="asset-link" onclick="openPDF('ppt_mapt.pdf','Predicting MAPT Genotype from Brain Imaging Endophenotypes (PPT)')" style="cursor:pointer;">[PPT]</span>
+        <span class="asset-link" onclick="openNotebook('codes_mapt.ipynb','Codes — MAPT Genotype Prediction')" style="cursor:pointer;">[Codes]</span>
+      </div>
+    </div>
+
+    <!-- Project 5: Alzheimer's Microglia -->
+    <div class="project-entry">
+      <p class="project-title">Convergent Mechanisms of Viral Inflammation and Oxidative Stress in Alzheimer's Disease Microglia</p>
+      <p class="project-dates">Fall 2025</p>
+      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+        <li>Transcriptomic and pathway analysis of 240,000 single-cell transcriptomes from the SEA-AD cohort (84 donors, 10 brain regions).</li>
+        <li>Identified a distinct Viral-DAM (Cluster 13) defined by IFI44L, STAT1, ISG15 — significantly expanded in dementia donors — suggesting a "sterile viral mimicry" mechanism in AD neuroinflammation.</li>
+        <li>Reported significant global upregulation of oxidative stress in AD microglia (P = 0.0008, 1.35-fold increase), validated across housekeeping controls.</li>
+      </ul>
+      <div class="asset-links">
+        <span class="asset-link" onclick="openNotebook('codes_alzheimer.ipynb','Codes — Alzheimer\'s Disease Microglia Analysis')" style="cursor:pointer;">[Codes]</span>
+        <span class="asset-link" onclick="openPDF('poster_alzheimer.pdf','Poster — Convergent Mechanisms of Viral Inflammation and Oxidative Stress in AD Microglia')" style="cursor:pointer;">[Poster]</span>
+      </div>
+    </div>
+
+    <!-- Project 6: AlphaFold3 HA -->
+    <div class="project-entry">
+      <p class="project-title">Post-Translational Modifications Aware AlphaFold3 Workflow for Cross-Subtype HA Antibody Evaluation</p>
+      <p class="project-dates">Fall 2025</p>
+      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; list-style:disc;">
+        <li>Enhanced AlphaFold3 pipeline incorporating PTM states into structural predictions of influenza hemagglutinin (HA).</li>
+        <li>Enabled more accurate evaluation of broadly neutralizing antibody binding across viral subtypes using RMSD-based structure comparison.</li>
+      </ul>
+    </div>
+
+    <!-- Project 7: Precision Medicine / Fleming -->
+    <div class="project-entry">
+      <p class="project-title">Precision Medicine &amp; EHR Integration</p>
+      <p class="project-dates">Spring 2025</p>
+      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+        <li>Systematic literature review (1,134 articles screened, 6 included; Modified GRADE) on integrating genomic data into EHRs and clinical decision support systems.</li>
+        <li>Synthesized evidence on pharmacogenomics implementation frameworks, standardization challenges, and precision medicine equity considerations.</li>
+        <li>Presented findings as a research poster at BMI 5300: Introduction to Biomedical Informatics, UTHealth Houston, Spring 2025.</li>
+      </ul>
+      <div class="asset-links">
+        <span class="asset-link" onclick="openPDF('poster_precision_medicine.pdf','Poster — Precision Medicine &amp; EHR Integration')" style="cursor:pointer;">[Poster]</span>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Dana Al Rousan</p>
+</footer>
+
+<script>
+/* ── Modal helpers ── */
+function openPDF(file, title) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDownload').href = file;
+  document.getElementById('modalDownload').download = file;
+  document.getElementById('modalBody').innerHTML =
+    '<iframe src="' + file + '" title="' + title + '"></iframe>';
+  document.getElementById('fileOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openHTML(file, title) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDownload').href = file;
+  document.getElementById('modalDownload').download = file;
+  document.getElementById('modalBody').innerHTML =
+    '<iframe src="' + file + '" title="' + title + '"></iframe>';
+  document.getElementById('fileOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function openNotebook(file, title) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDownload').href = file;
+  document.getElementById('modalDownload').download = file;
+
+  var body = document.getElementById('modalBody');
+  body.innerHTML = '<div class="nb-wrap"><p style="font-size:.82rem;color:#6b7280;margin-bottom:16px;">Loading notebook…</p></div>';
+  document.getElementById('fileOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  fetch(file)
+    .then(function(r){ return r.json(); })
+    .then(function(nb){
+      var cells = nb.cells || [];
+      var html = '';
+      cells.forEach(function(cell) {
+        var type = cell.cell_type;
+        var src  = Array.isArray(cell.source) ? cell.source.join('') : (cell.source || '');
+        if (!src.trim()) return;
+        html += '<div class="nb-cell">';
+        html += '<div class="nb-cell-type">' + (type === 'markdown' ? 'Markdown' : 'Code') + '</div>';
+        html += '<pre>' + escapeHtml(src) + '</pre>';
+        html += '</div>';
+      });
+      body.innerHTML = '<div class="nb-wrap">' + (html || '<p style="color:#6b7280;">No cell content found.</p>') + '</div>';
+    })
+    .catch(function(){
+      body.innerHTML = '<div class="nb-wrap"><p style="font-size:.84rem;color:#6b7280;">Unable to render notebook inline. Use the Download button to open in Jupyter.</p></div>';
+    });
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('fileOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('fileOverlay').classList.remove('open');
+  document.getElementById('modalBody').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModalDirect();
+});
+</script>
+
+</body>
+</html>

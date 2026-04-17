@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dana Al Rousan</title>
+  <meta name="description" content="Dana Al Rousan — M.S. Biomedical Informatics, UTHealth Houston." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .home-profile { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px 32px; margin-bottom:20px; }
+    .profile-name { font-size:1.25rem; font-weight:700; letter-spacing:-.02em; color:var(--text); margin-bottom:5px; }
+    .profile-affiliation { font-size:.88rem; color:var(--muted); margin-bottom:4px; }
+    .profile-meta { font-size:.8rem; color:var(--light); line-height:1.65; margin-bottom:16px; }
+    .profile-social { display:flex; flex-wrap:wrap; gap:7px; }
+    .hero-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px 32px 28px; margin-bottom:20px; }
+    .hero-prefix { font-size:1.6rem; font-weight:700; letter-spacing:-.025em; color:var(--text); line-height:1.2; }
+    .hero-rotating-wrap { font-size:1.6rem; font-weight:700; letter-spacing:-.025em; line-height:1.35; min-height:2.2em; display:flex; align-items:flex-start; flex-wrap:wrap; }
+    .cursor { display:inline-block; width:2.5px; height:1em; margin-left:3px; vertical-align:text-bottom; animation:blink 1s step-end infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-lead { font-size:.91rem; color:var(--muted); max-width:580px; line-height:1.78; margin-top:20px; }
+    .tags-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px 28px; margin-bottom:20px; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:7px; }
+    .hero-tag { font-size:.74rem; color:var(--muted); border:1px solid var(--border); border-radius:3px; padding:3px 10px; background:var(--bg); transition:background .18s,color .18s,border-color .18s; cursor:default; user-select:none; }
+    .hero-tag:hover { background:var(--text); color:#fff; border-color:var(--text); }
+    .fade-in { opacity:0; transform:translateY(8px); transition:opacity .5s ease,transform .5s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* ── Visualization card ── */
+    .viz-card {
+      background: #fff;
+      border: 1px solid #e2e4ea;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Canvas fills the card */
+    #vizCanvas {
+      display: block;
+      width: 100%;
+    }
+
+    /* Info strip below canvas */
+    .viz-info-strip {
+      border-top: 1px solid #eceef2;
+      padding: 11px 24px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      background: #fafbfc;
+    }
+
+    .viz-info-text {
+      font-size: .8rem;
+      color: #6b7280;
+      line-height: 1.5;
+      transition: opacity .25s ease;
+      opacity: 0.6;
+    }
+
+    .viz-info-text.highlight {
+      opacity: 1;
+      color: #1a2035;
+    }
+
+    .viz-info-label {
+      font-weight: 600;
+      color: #1a2035;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-name" href="index.html">Dana Al Rousan</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" class="active">Home</a>
+      <a href="profile.html">Research Profile</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <div class="home-profile fade-in" id="el-profile">
+    <p class="profile-name">Dana Al Rousan</p>
+    <p class="profile-affiliation">M.S. Biomedical Informatics · UTHealth Houston</p>
+    <p class="profile-meta">
+      James Turley Endowed Scholar for Global Health<br>
+      Member, American Medical Informatics Association (AMIA)<br>
+      Member, Healthcare Information and Management Systems Society (HIMSS)
+    </p>
+    <div class="profile-social">
+      <a class="social-pill" href="mailto:dana.h.alrousan@uth.tmc.edu">Email</a>
+      <a class="social-pill" href="https://linkedin.com/in/dana-rousan" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="social-pill" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-card fade-in" id="el-heading">
+    <div class="hero-prefix">I build</div>
+    <div class="hero-rotating-wrap">
+      <span id="typed-text"></span><span class="cursor" id="cursor"></span>
+    </div>
+    <p class="hero-lead">
+      I am an M.S. student in Biomedical Informatics at UTHealth Houston. My interests include bioinformatics, health data science, and AI-enabled approaches for biomedical discovery.
+    </p>
+  </div>
+
+  <div class="tags-card fade-in" id="el-tags">
+    <div class="hero-tags">
+      <span class="hero-tag">Bioinformatics</span>
+      <span class="hero-tag">Transcriptomics</span>
+      <span class="hero-tag">Structural Biology</span>
+      <span class="hero-tag">Agentic AI</span>
+      <span class="hero-tag">Precision Medicine</span>
+      <span class="hero-tag">Health Data Science</span>
+    </div>
+  </div>
+
+  <!-- Visualization -->
+  <div class="viz-card fade-in" id="el-network" role="region" aria-label="Research identity network: from real-world clinical data through computational reasoning to biomedical knowledge">
+    <canvas id="vizCanvas" aria-hidden="true"></canvas>
+    <div class="viz-info-strip">
+      <span class="viz-info-text" id="vizInfoText">Hover a node to learn more · Click to hold</span>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Dana Al Rousan</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ── Typewriter ── */
+var lines=[
+  {text:"computational and data-driven approaches for genomics, transcriptomics, and precision medicine.",color:"#2d6be4"},
+  {text:"AI-enabled workflows to accelerate biomedical discovery.",color:"#7c3aed"},
+  {text:"scalable data science solutions for translational oncology.",color:"#0ea5a0"},
+  {text:"bioinformatics pipelines to decode complex molecular data.",color:"#d97706"}
+];
+var tEl=document.getElementById("typed-text"),cEl=document.getElementById("cursor");
+var lI=0,cI=0,dI=false;
+function sc(i){tEl.style.color=lines[i].color;cEl.style.background=lines[i].color;}
+function tick(){
+  var c=lines[lI];sc(lI);
+  if(!dI){tEl.textContent=c.text.slice(0,++cI);if(cI===c.text.length){dI=true;setTimeout(tick,2600);return;}setTimeout(tick,26);}
+  else{tEl.textContent=c.text.slice(0,--cI);if(cI===0){dI=false;lI=(lI+1)%lines.length;setTimeout(tick,350);return;}setTimeout(tick,12);}
+}
+setTimeout(tick,500);
+
+/* ── Fade-ins ── */
+[{id:"el-profile",delay:80},{id:"el-heading",delay:260},{id:"el-tags",delay:430},{id:"el-network",delay:600}]
+.forEach(function(o){setTimeout(function(){var e=document.getElementById(o.id);if(e)e.classList.add("visible");},o.delay);});
+
+/* ══════════════════════════════════════
+   VISUALIZATION
+══════════════════════════════════════ */
+var canvas  = document.getElementById("vizCanvas");
+var ctx     = canvas.getContext("2d");
+var card    = document.getElementById("el-network");
+var infoEl  = document.getElementById("vizInfoText");
+var reduced = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+var W=0, H=0, DPR=1;
+var globalT=0;
+var hoveredNode=null, lockedNode=null;
+var mouse={x:-9999,y:-9999,on:false};
+
+/* ─────────────────────────────────────
+   NODE DEFINITIONS
+───────────────────────────────────── */
+/* Columns: 0=input, 1=mid-left, 2=mid, 3=mid-right, 4=output
+   nx/ny are [0..1] proportions, computed at build time     */
+var NODE_DEFS = [
+  /* INPUT */
+  {id:"ehr",    label:"EHR",            col:0, row:0.18, tip:"Electronic health records form the empirical backbone — diagnoses, medications, and labs grounding every computational inference in patient reality."},
+  {id:"phen",   label:"Phenotypes",     col:0, row:0.38, tip:"Clinical phenotypes extracted from large cohorts enable phenome-first detection, surfacing rare disease signatures years before diagnosis."},
+  {id:"gen",    label:"Genomics",       col:0, row:0.58, tip:"Whole-genome and targeted sequencing panels reveal somatic variants and structural alterations that drive disease mechanisms."},
+  {id:"txn",    label:"Transcriptomics",col:0, row:0.78, tip:"Single-cell and bulk RNA-seq uncover cell-state transitions — from Viral-DAM expansion in Alzheimer's microglia to therapy-resistance signatures."},
+
+  /* MID */
+  {id:"struc",  label:"Structural Bioinformatics", col:2, row:0.28, tip:"AlphaFold3 modeling of 1,400 kinase fusion proteins and PTM-aware antibody workflows connect sequence data to 3D clinical consequence."},
+  {id:"evid",   label:"Evidence Integration",       col:2, row:0.55, tip:"Heterogeneous clinical, genomic, and structural evidence is fused through agentic AI pipelines that reason across modalities to build coherent hypotheses."},
+  {id:"clin",   label:"Clinical Reasoning",         col:2, row:0.79, tip:"AI-assisted reasoning translates multi-omics signals into diagnostic flags, therapy recommendations, and resistance predictions."},
+
+  /* OUTPUT */
+  {id:"rare",   label:"Rare Disease Detection",  col:4, row:0.22, tip:"Phenome-first analysis of Epic Cosmos shortens the average 7-year diagnostic odyssey by detecting rare disease signatures in real-world EHR data."},
+  {id:"ther",   label:"Therapy Resistance",      col:4, row:0.48, tip:"An agentic genomic reasoning system synthesizes variant evidence to infer resistance mechanisms in NSCLC, enabling adaptive treatment strategies."},
+  {id:"prec",   label:"Precision Medicine",      col:4, row:0.74, tip:"Integrating EHR, genomics, and AI reasoning delivers precision medicine: the right intervention, for the right patient, at the right time."}
+];
+
+/* Edges: [from_id, to_id] */
+var EDGE_DEFS = [
+  ["ehr","evid"],["ehr","clin"],
+  ["phen","evid"],["phen","clin"],
+  ["gen","struc"],["gen","evid"],
+  ["txn","struc"],["txn","evid"],
+  ["struc","rare"],["struc","ther"],
+  ["evid","rare"],["evid","ther"],["evid","prec"],
+  ["clin","ther"],["clin","prec"]
+];
+
+/* Column x positions (proportional) */
+var COL_X = [0.07, 0.26, 0.5, 0.74, 0.93];
+
+/* ─────────────────────────────────────
+   Column zone labels (always drawn)
+───────────────────────────────────── */
+var ZONES = [
+  {label:"Real-World\nClinical Data",    nx:0.07},
+  {label:"Computational\nAI Reasoning",  nx:0.50},
+  {label:"Biomedical\nKnowledge",        nx:0.93}
+];
+
+/* Ambient background nodes (decorative, no label) */
+var bgNodes = [];
+var particles = [];
+
+/* Runtime node objects */
+var nodes = {}; /* id → {x,y,r,...} */
+var edges = []; /* [{fromId,toId,xa,ya,xb,yb}] */
+
+/* ─────────────────────────────────────
+   BUILD
+───────────────────────────────────── */
+function build(){
+  DPR = Math.min(window.devicePixelRatio||1,2);
+  W   = card.clientWidth;
+  H   = Math.round(W * 0.42);
+  H   = Math.max(H,220); H=Math.min(H,360);
+  canvas.width  = W*DPR; canvas.height = H*DPR;
+  canvas.style.width  = W+"px"; canvas.style.height = H+"px";
+  ctx.scale(DPR,DPR);
+
+  /* Compute node positions */
+  NODE_DEFS.forEach(function(d){
+    var x = COL_X[d.col] * W;
+    var y = (0.14 + d.row * 0.72) * H;
+    nodes[d.id] = {
+      id:d.id, label:d.label, tip:d.tip,
+      col:d.col,
+      x:x, y:y, bx:x, by:y,
+      r: 7,                         /* hit radius */
+      dispR: d.col===0||d.col===4 ? 5.5 : 4.5,  /* display radius */
+      vx:(Math.random()-.5)*0.12, vy:(Math.random()-.5)*0.10,
+      phase:Math.random()*Math.PI*2
+    };
+  });
+
+  /* Compute edge geometry */
+  edges = [];
+  EDGE_DEFS.forEach(function(e){
+    var na=nodes[e[0]], nb=nodes[e[1]];
+    if(na&&nb) edges.push({fromId:e[0],toId:e[1]});
+  });
+
+  /* Ambient bg nodes — scattered, very small */
+  var rng = lcg(77);
+  bgNodes = [];
+  var N = Math.round(30 + W/28);
+  for(var i=0;i<N;i++){
+    bgNodes.push({
+      x: rng()*W, y: (0.08+rng()*0.84)*H,
+      bx:0,by:0,
+      vx:(rng()-.5)*0.08, vy:(rng()-.5)*0.06,
+      r: rng()<0.15 ? 1.8 : rng()<0.4 ? 1.2 : 0.8,
+      phase:rng()*Math.PI*2
+    });
+    bgNodes[bgNodes.length-1].bx=bgNodes[bgNodes.length-1].x;
+    bgNodes[bgNodes.length-1].by=bgNodes[bgNodes.length-1].y;
+  }
+
+  /* Seed particles along all edges */
+  particles=[];
+  edges.forEach(function(e){
+    for(var k=0;k<2;k++){
+      particles.push({fromId:e.fromId,toId:e.toId,
+        t:k*0.5+Math.random()*0.2,
+        speed:0.0009+Math.random()*0.0005,
+        r:1.2, amber:false});
+    }
+  });
+  /* 1 amber signal across input→output */
+  var amberPath=[["ehr","evid"],["evid","prec"]];
+  amberPath.forEach(function(e){
+    for(var k=0;k<3;k++){
+      particles.push({fromId:e[0],toId:e[1],
+        t:k/3, speed:0.0015+k*0.0003, r:2, amber:true});
+    }
+  });
+}
+
+function lcg(seed){
+  return function(){ seed=(seed*1664525+1013904223)&0xffffffff; return (seed>>>0)/0xffffffff; };
+}
+
+/* ─────────────────────────────────────
+   HIT TEST
+───────────────────────────────────── */
+function hitNode(mx,my){
+  var best=null, bestD=9999;
+  Object.keys(nodes).forEach(function(id){
+    var n=nodes[id];
+    var d=Math.sqrt((n.x-mx)*(n.x-mx)+(n.y-my)*(n.y-my));
+    if(d<Math.max(n.r+12,22) && d<bestD){ bestD=d; best=id; }
+  });
+  return best;
+}
+
+/* ─────────────────────────────────────
+   DRAW
+───────────────────────────────────── */
+function draw(){
+  requestAnimationFrame(draw);
+  ctx.clearRect(0,0,W,H);
+  globalT += reduced ? 0 : 0.007;
+
+  var mx = mouse.on ? mouse.x : -9999;
+  var my = mouse.on ? mouse.y : -9999;
+  var active = lockedNode || hoveredNode;
+
+  /* ── Animate bg nodes ── */
+  if(!reduced){
+    bgNodes.forEach(function(n){
+      n.x+=n.vx; n.y+=n.vy;
+      n.x+=(n.bx-n.x)*0.003; n.y+=(n.by-n.y)*0.003;
+      if(n.x<1){n.x=1;n.vx=Math.abs(n.vx);}
+      if(n.x>W-1){n.x=W-1;n.vx=-Math.abs(n.vx);}
+      if(n.y<1){n.y=1;n.vy=Math.abs(n.vy);}
+      if(n.y>H-1){n.y=H-1;n.vy=-Math.abs(n.vy);}
+    });
+    /* Animate named nodes — gentle breathing */
+    Object.keys(nodes).forEach(function(id){
+      var n=nodes[id];
+      var drift=Math.sin(globalT*0.6+n.phase)*1.4;
+      n.y = n.by + drift;
+    });
+  }
+
+  /* ── Zone separators — very faint vertical bands ── */
+  var zoneEdges=[0.185*W, 0.685*W];
+  zoneEdges.forEach(function(x){
+    ctx.beginPath();
+    ctx.moveTo(x,H*0.06); ctx.lineTo(x,H*0.94);
+    ctx.strokeStyle="rgba(180,188,204,0.18)";
+    ctx.lineWidth=1; ctx.setLineDash([3,5]);
+    ctx.stroke(); ctx.setLineDash([]);
+  });
+
+  /* ── Zone labels ── */
+  ctx.font="700 9px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  ctx.letterSpacing="0.12em";
+  ZONES.forEach(function(z,zi){
+    var x=z.nx*W;
+    var lines2=z.label.split("\n");
+    var alpha = active ? 0.35 : 0.55;
+    ctx.fillStyle="rgba(130,142,162,"+alpha+")";
+    ctx.textAlign = zi===0?"left":zi===2?"right":"center";
+    lines2.forEach(function(ln,li){
+      ctx.fillText(ln.toUpperCase(), x, H*0.055 + li*12);
+    });
+  });
+  ctx.letterSpacing="0";
+
+  /* ── Background ambient node connections (faint web) ── */
+  var CONN=W*0.16;
+  bgNodes.forEach(function(na,ai){
+    bgNodes.forEach(function(nb,bi){
+      if(bi<=ai)return;
+      var dx=na.x-nb.x,dy=na.y-nb.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<CONN){
+        ctx.beginPath(); ctx.moveTo(na.x,na.y); ctx.lineTo(nb.x,nb.y);
+        ctx.strokeStyle="rgba(180,188,204,"+(0.06*(1-d/CONN))+")";
+        ctx.lineWidth=0.5; ctx.stroke();
+      }
+    });
+  });
+
+  /* ── Draw bg nodes ── */
+  bgNodes.forEach(function(n){
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(170,182,200,0.28)"; ctx.fill();
+  });
+
+  /* ── Determine highlighted edges/nodes ── */
+  var activeId = lockedNode || hoveredNode;
+  var connectedIds={};
+  if(activeId){ connectedIds[activeId]=true;
+    edges.forEach(function(e){
+      if(e.fromId===activeId||e.toId===activeId){connectedIds[e.fromId]=true;connectedIds[e.toId]=true;}
+    });
+  }
+
+  /* ── Named edges ── */
+  edges.forEach(function(e){
+    var na=nodes[e.fromId], nb=nodes[e.toId];
+    if(!na||!nb)return;
+    var isConn = activeId ? (connectedIds[e.fromId]&&connectedIds[e.toId]) : false;
+    var isAmber = (e.fromId==="ehr"&&e.toId==="evid")||(e.fromId==="evid"&&e.toId==="prec");
+
+    ctx.beginPath(); ctx.moveTo(na.x,na.y); ctx.lineTo(nb.x,nb.y);
+    if(isConn){
+      ctx.strokeStyle=isAmber?"rgba(194,108,26,0.65)":"rgba(45,107,228,0.45)";
+      ctx.lineWidth=1.4;
+    } else if(activeId){
+      ctx.strokeStyle="rgba(190,198,212,0.18)";
+      ctx.lineWidth=0.7;
+    } else {
+      ctx.strokeStyle=isAmber?"rgba(194,108,26,0.22)":"rgba(150,162,182,0.25)";
+      ctx.lineWidth=0.85;
+    }
+    ctx.stroke();
+
+    /* subtle arrowhead */
+    var dx=nb.x-na.x,dy=nb.y-na.y;
+    var len=Math.sqrt(dx*dx+dy*dy);
+    if(len<1)return;
+    var ux=dx/len,uy=dy/len;
+    var tx=nb.x-ux*(nb.dispR+2), ty=nb.y-uy*(nb.dispR+2);
+    var ax=tx-ux*5+uy*2.5, ay=ty-uy*5-ux*2.5;
+    var bx2=tx-ux*5-uy*2.5, by2=ty-uy*5+ux*2.5;
+    ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(ax,ay); ctx.lineTo(bx2,by2);
+    ctx.fillStyle = isConn ? (isAmber?"rgba(194,108,26,0.65)":"rgba(45,107,228,0.4)") : "rgba(170,180,200,0.2)";
+    ctx.fill();
+  });
+
+  /* ── Particles ── */
+  particles.forEach(function(p){
+    if(!reduced) p.t+=p.speed;
+    if(p.t>=1) p.t-=1;
+    var na=nodes[p.fromId],nb=nodes[p.toId];
+    if(!na||!nb)return;
+    var t=p.t;
+    var px=na.x+(nb.x-na.x)*t, py=na.y+(nb.y-na.y)*t;
+    var alpha=(t<0.12?t/0.12:t>0.88?(1-t)/0.12:1);
+    var isConnP = activeId?(connectedIds[p.fromId]&&connectedIds[p.toId]):true;
+    var particleAlpha = isConnP ? alpha : alpha*0.25;
+    ctx.beginPath(); ctx.arc(px,py,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.amber?"rgba(194,108,26,"+(0.75*particleAlpha)+")":"rgba(100,118,150,"+(0.45*particleAlpha)+")";
+    ctx.fill();
+  });
+
+  /* ── Named nodes ── */
+  Object.keys(nodes).forEach(function(id){
+    var n=nodes[id];
+    var isActive=activeId===id;
+    var isConn=activeId?!!connectedIds[id]:false;
+    var isIdle=!activeId;
+
+    /* Node circle */
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.dispR+(isActive?2:0),0,Math.PI*2);
+    if(isActive){
+      ctx.fillStyle="#0f1117";
+      ctx.fill();
+    } else if(isConn){
+      ctx.fillStyle="rgba(45,107,228,0.12)";
+      ctx.fill();
+      ctx.strokeStyle="rgba(45,107,228,0.55)";
+      ctx.lineWidth=1.2; ctx.stroke();
+    } else {
+      ctx.fillStyle=isIdle?"rgba(42,52,75,0.55)":"rgba(42,52,75,0.18)";
+      ctx.fill();
+      if(isIdle){ ctx.strokeStyle="rgba(42,52,75,0.0)"; }
+    }
+
+    /* Node label */
+    var labelAlpha = isActive?1 : isConn?0.85 : isIdle?0.78 : 0.3;
+    var labelWeight= isActive||isConn ? "600" : "500";
+    var labelSize  = 9.5;
+    ctx.font = labelWeight+" "+labelSize+"px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+    ctx.fillStyle="rgba(26,32,53,"+labelAlpha+")";
+    ctx.textAlign="center";
+
+    /* Label position: above/below based on column */
+    var ly = n.y - n.dispR - 7;
+    /* For bottom-heavy nodes shift label up more */
+    var words=n.label.split(" ");
+    if(words.length>1){
+      /* two-line label */
+      var mid=Math.ceil(words.length/2);
+      var l1=words.slice(0,mid).join(" ");
+      var l2=words.slice(mid).join(" ");
+      ctx.fillText(l1, n.x, ly-6);
+      ctx.fillText(l2, n.x, ly+5);
+    } else {
+      ctx.fillText(n.label, n.x, ly);
+    }
+  });
+
+  /* ── Hover ring (proximity glow when no lock) ── */
+  if(!lockedNode && mouse.on){
+    var hid=hitNode(mx,my);
+    if(hid){
+      var hn=nodes[hid];
+      ctx.beginPath(); ctx.arc(hn.x,hn.y,hn.dispR+5,0,Math.PI*2);
+      ctx.strokeStyle="rgba(45,107,228,0.2)"; ctx.lineWidth=1.5; ctx.stroke();
+    }
+  }
+}
+
+/* ─────────────────────────────────────
+   INTERACTION
+───────────────────────────────────── */
+function getPos(e){
+  var rect=canvas.getBoundingClientRect();
+  var src=e.touches?e.touches[0]:e;
+  return {x:(src.clientX-rect.left)*(W/rect.width),y:(src.clientY-rect.top)*(H/rect.height)};
+}
+
+canvas.addEventListener("mousemove",function(e){
+  var p=getPos(e); mouse.x=p.x; mouse.y=p.y; mouse.on=true;
+  if(!lockedNode){
+    var hid=hitNode(p.x,p.y);
+    if(hid!==hoveredNode){
+      hoveredNode=hid;
+      updateInfo(hid,false);
+    }
+  }
+});
+
+canvas.addEventListener("mouseleave",function(){
+  mouse.on=false; mouse.x=-9999; mouse.y=-9999;
+  if(!lockedNode){ hoveredNode=null; updateInfo(null,false); }
+});
+
+canvas.addEventListener("click",function(e){
+  var p=getPos(e);
+  var hid=hitNode(p.x,p.y);
+  if(hid){
+    if(lockedNode===hid){ lockedNode=null; hoveredNode=null; updateInfo(null,false); }
+    else { lockedNode=hid; hoveredNode=null; updateInfo(hid,true); }
+  } else if(lockedNode){
+    lockedNode=null; hoveredNode=null; updateInfo(null,false);
+  }
+});
+
+canvas.style.cursor="default";
+canvas.addEventListener("mousemove",function(e){
+  var p=getPos(e);
+  var hid=hitNode(p.x,p.y);
+  canvas.style.cursor=hid?"pointer":"default";
+});
+
+function updateInfo(id,locked){
+  if(!id){
+    infoEl.textContent="Hover a node to learn more · Click to hold";
+    infoEl.classList.remove("highlight");
+    return;
+  }
+  var n=nodes[id];
+  infoEl.innerHTML="<span class='viz-info-label'>"+n.label+"</span> — "+n.tip+(locked?" <span style='color:#b0b6c3;font-size:.75rem;'>(click again to release)</span>":"");
+  infoEl.classList.add("highlight");
+}
+
+/* Touch support */
+canvas.addEventListener("touchstart",function(e){
+  e.preventDefault();
+  var p=getPos(e); mouse.x=p.x; mouse.y=p.y; mouse.on=true;
+  var hid=hitNode(p.x,p.y);
+  if(hid){
+    if(lockedNode===hid){lockedNode=null;hoveredNode=null;updateInfo(null,false);}
+    else{lockedNode=hid;hoveredNode=null;updateInfo(hid,true);}
+  }
+},{passive:false});
+
+/* ─────────────────────────────────────
+   INIT + RESIZE
+───────────────────────────────────── */
+function init(){ build(); }
+
+var rt;
+window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(function(){ lockedNode=null;hoveredNode=null;init();},200); });
+
+init();
+draw();
+
+})();
+</script>
+
+</body>
+</html>

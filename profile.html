@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Profile | Dana Al Rousan</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* expandable experience bullets */
+    .exp-bullets {
+      margin-top: 8px;
+      padding-left: 0;
+      list-style: none;
+      display: none;
+    }
+    .exp-bullets.open { display: block; }
+    .exp-bullets li {
+      font-size: .83rem;
+      color: #4a4f5e;
+      line-height: 1.7;
+      padding: 4px 0 4px 14px;
+      border-left: 2px solid #e0e2e8;
+      margin-bottom: 4px;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: #b8bdc9;
+    }
+    .exp-toggle {
+      font-size: .74rem;
+      color: #8a909f;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color .15s;
+    }
+    .exp-toggle:hover { color: #0f1117; }
+    .exp-toggle .arrow { transition: transform .2s; display: inline-block; }
+    .exp-toggle.open .arrow { transform: rotate(90deg); }
+
+    /* poster modal */
+    .poster-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .poster-overlay.open { display: flex; }
+    .poster-modal {
+      background: #fff;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+    }
+    .poster-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid #e0e2e8;
+      flex-shrink: 0;
+    }
+    .poster-modal-title {
+      font-size: .84rem;
+      font-weight: 600;
+      color: #0f1117;
+      line-height: 1.3;
+      max-width: 80%;
+    }
+    .poster-close {
+      font-size: 1.2rem;
+      color: #8a909f;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      transition: background .15s, color .15s;
+      flex-shrink: 0;
+    }
+    .poster-close:hover { background: #f4f5f7; color: #0f1117; }
+    .poster-embed {
+      flex: 1;
+      overflow: hidden;
+    }
+    .poster-embed iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Poster Modal -->
+<div class="poster-overlay" id="posterOverlay" onclick="closePoster(event)">
+  <div class="poster-modal">
+    <div class="poster-modal-header">
+      <span class="poster-modal-title">Convergent Mechanisms of Viral Inflammation and Oxidative Stress in Alzheimer's Disease Microglia</span>
+      <button class="poster-close" onclick="document.getElementById('posterOverlay').classList.remove('open')" aria-label="Close">✕</button>
+    </div>
+    <div class="poster-embed">
+      <iframe src="poster_alzheimer.pdf" title="Alzheimer's Disease Microglia Poster"></iframe>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-name" href="index.html">Dana Al Rousan</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="profile.html" class="active">Research Profile</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <!-- Recent Updates -->
+  <div class="card content-section">
+    <h2 class="section-heading">Recent Updates</h2>
+    <div class="update-list">
+      <div class="update-item">
+        <span class="update-date">2026-03</span>
+        <span class="update-text">Presented Phenome-First rare disease detection framework using Epic Cosmos</span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">2026-01</span>
+        <span class="update-text">Awarded James Turley Endowed Scholarship for Global Health</span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">2026-01</span>
+        <span class="update-text">Developed Agentic AI genomic reasoning system for therapy-resistance inference in NSCLC</span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">2026-01</span>
+        <span class="update-text">Began directed study on structural bioinformatics with Dr. Pora Kim, UTHealth Houston</span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">2025-12</span>
+        <span class="update-text">
+          Presented poster: Convergent Mechanisms of Viral Inflammation and Oxidative Stress in Alzheimer's Disease Microglia
+          — <button style="background:none;border:none;color:#2d6be4;cursor:pointer;font-size:inherit;padding:0;text-decoration:underline;" onclick="document.getElementById('posterOverlay').classList.add('open')">view poster</button>
+        </span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">2025-09</span>
+        <span class="update-text">Began directed study on Antibody Design, UTHealth Houston</span>
+      </div>
+      <div class="update-item">
+        <span class="update-date">2025-07</span>
+        <span class="update-text">Joined Kwong Lab at MD Anderson Cancer Center as Graduate Research Assistant</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Research Overview -->
+  <div class="card content-section">
+    <h2 class="section-heading">Research Overview</h2>
+    <p style="font-size:.9rem; color:#4a4f5e; line-height:1.78; max-width:640px;">
+      I'm an M.S. student in Biomedical Informatics at UTHealth Houston, and my work sits at the intersection of biology, data, and medicine. With a background in molecular biology, pharmacy, and computational research, I'm especially interested in how we can turn complex biological and clinical data into insights that are both scientifically meaningful and clinically useful. What motivates me most is bridging biological knowledge with real-world health data to support precision medicine and translational research.
+    </p>
+  </div>
+
+  <!-- Education -->
+  <div class="card content-section">
+    <h2 class="section-heading">Education</h2>
+
+    <div class="edu-entry">
+      <div class="edu-inst-abbr">UTHealth<br>Houston</div>
+      <div>
+        <p class="edu-degree">M.S. Biomedical Informatics, Research Track</p>
+        <p class="edu-inst">UTHealth Houston · School of Biomedical Informatics</p>
+        <p class="edu-location">@Houston, TX, USA</p>
+        <p class="edu-dates">Present</p>
+        <p class="edu-award">James Turley Endowed Scholarship for Global Health Award</p>
+      </div>
+    </div>
+
+    <div class="edu-entry">
+      <div class="edu-inst-abbr">JUST</div>
+      <div>
+        <p class="edu-degree">Graduate Studies in Microbiology (Higher Diploma)</p>
+        <p class="edu-inst">Jordan University of Science and Technology</p>
+        <p class="edu-award">Faculty of Graduate Studies Scholarship</p>
+      </div>
+    </div>
+
+    <div class="edu-entry">
+      <div class="edu-inst-abbr">JUST</div>
+      <div>
+        <p class="edu-degree">B.S. in Pharmacy</p>
+        <p class="edu-inst">Jordan University of Science and Technology</p>
+        <p class="edu-award">Higher Education Council Scholarship</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Research & Teaching Experience -->
+  <div class="card content-section">
+    <h2 class="section-heading">Research &amp; Teaching Experience</h2>
+
+    <!-- MD Anderson -->
+    <div class="exp-entry">
+      <div class="exp-dates">Jul–Dec 2025</div>
+      <div>
+        <p class="exp-org">MD Anderson Cancer Center</p>
+        <p class="exp-title">Graduate Research Assistant · Kwong Lab</p>
+        <p class="exp-location">@Houston, TX, USA</p>
+      </div>
+    </div>
+
+    <!-- BioTrust Lab -->
+    <div class="exp-entry">
+      <div class="exp-dates">2022–2024</div>
+      <div>
+        <p class="exp-org">BioTrust Lab</p>
+        <p class="exp-title">Research Scientist</p>
+        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
+          <span class="arrow">▶</span> Show work
+        </button>
+        <ul class="exp-bullets">
+          <li>Targeted sequencing panel of respiratory pathogens with Oxford Nanopore sequencing: proposal writing, study design, primer-design tool evaluation, multiple sequence alignment and target analysis of respiratory viruses to identify hyper-variable regions for lineage tracing and conserved regions for universal detection.</li>
+          <li>Culture-independent MLST typing; TB characterization and antibiotic profiling.</li>
+          <li>Whole genome sequencing of human rotaviruses with Oxford Nanopore MinION using various library preparation methods: proposal writing and study design.</li>
+          <li>Gene expression studies: study design, protocol optimization, experimentation, and data analysis.</li>
+          <li>Optimized protocol to detect respiratory viruses in low-load NPS samples, followed by Sanger sequencing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Omics Logic -->
+    <div class="exp-entry">
+      <div class="exp-dates">2021 · 6 mos</div>
+      <div>
+        <p class="exp-org">Omics Logic</p>
+        <p class="exp-title">Research Fellowship in Computational Biology</p>
+        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
+          <span class="arrow">▶</span> Show work
+        </button>
+        <ul class="exp-bullets">
+          <li>Completed an intensive, weekly-webinar program featuring hands-on pipelines in transcriptomics, infectious-disease genomics, and NGS analysis.</li>
+          <li>Designed and presented an independent bioinformatics research project, showcasing end-to-end skills in study design, dataset curation, and computational interpretation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRC Volunteer -->
+    <div class="exp-entry">
+      <div class="exp-dates">Jul–Nov 2017</div>
+      <div>
+        <p class="exp-org">Pharmaceutical Research Center, JUST</p>
+        <p class="exp-title">Volunteer — Bioanalysis</p>
+        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
+          <span class="arrow">▶</span> Show work
+        </button>
+        <ul class="exp-bullets">
+          <li>HPLC-based pharmacokinetic bioanalysis: method development and validation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- College of Pharmacy RA -->
+    <div class="exp-entry">
+      <div class="exp-dates">2018–2020</div>
+      <div>
+        <p class="exp-org">College of Pharmacy, JUST</p>
+        <p class="exp-title">Research Assistant · Medicinal Chemistry &amp; Pharmacognosy Dept.</p>
+        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
+          <span class="arrow">▶</span> Show work
+        </button>
+        <ul class="exp-bullets">
+          <li>Antibiotic resistance transmission between Enterobacteriaceae.</li>
+          <li>In Vivo Evaluation of Chitosan-Titanium Dioxide Nanopowder as Wound Dressing Material: study design, formula optimization and testing.</li>
+          <li>Synthesis and biological evaluation of novel inhibitors of the lysine methyltransferase enzyme SMYD3.</li>
+          <li>Preparation and characterization of mesalamine chitosan conjugates for extended delivery to the colon.</li>
+          <li>Studies on steroid hormone levels in Jordanian wastewaters.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- College of Vet Medicine TA -->
+    <div class="exp-entry">
+      <div class="exp-dates">2020–2022</div>
+      <div>
+        <p class="exp-org">College of Veterinary Medicine, JUST</p>
+        <p class="exp-title">Teaching Assistant · Microbiology &amp; Virology Laboratories</p>
+        <button class="exp-toggle" onclick="toggleExp(this)" aria-expanded="false">
+          <span class="arrow">▶</span> Show work
+        </button>
+        <ul class="exp-bullets">
+          <li>Teaching assistant for microbiology and virology laboratory courses for second-year bachelor's students.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- Skills & Certifications -->
+  <div class="card content-section">
+    <h2 class="section-heading">Skills &amp; Certifications</h2>
+
+    <div class="skills-block">
+      <h3>Bioinformatics &amp; Genomic Analysis</h3>
+      <p>Sequence QC &amp; trimming, phylogenetics, data mining, targeted sequencing panel design &amp; primer validation, bioinformatics tools. Databases: NCBI GenBank, SRA, GEO, Ensembl, UniProt, dbSNP, GISAID, PubChem — bulk data retrieval, metadata parsing, and pipeline integration.</p>
+    </div>
+
+    <div class="skills-block">
+      <h3>Analytics &amp; Programming</h3>
+      <p>Python, SQL; PyTorch / TensorFlow; data preprocessing, model training &amp; evaluation (ROC-AUC, F1); NGS data formats (FASTQ/BAM/VCF); RNA-seq analysis; structural bioinformatics (AlphaFold3, PyMOL), RMSD/structure comparison; reproducible workflows; Tableau dashboards.</p>
+    </div>
+
+    <div class="skills-block">
+      <h3>Data Management</h3>
+      <p>EHR data extraction &amp; curation (Epic Cosmos); sample tracking systems; real-world data infrastructure; FAIR data practices.</p>
+    </div>
+
+    <div class="skills-block">
+      <h3>Molecular Biology &amp; Genomics</h3>
+      <p>RNA/DNA extraction &amp; quantification (Nanodrop, Qubit-4); real-time RT-PCR, gene expression analysis, conventional/multiplex/gradient/reverse/reverse-transcription PCR; pathogen diagnosis; primer design; Sanger sequencing; Oxford Nanopore sequencing; cloning; cell line work; western blot.</p>
+    </div>
+
+    <div class="skills-block">
+      <h3>Scientific Communication</h3>
+      <p>Literature reviews, clinical reports, grant sections, manuscript editing (APA), user manuals, technical visuals, complex data summarization.</p>
+    </div>
+
+    <div class="skills-block">
+      <h3>Biochemistry &amp; Microbiology</h3>
+      <p>ELISA, enzymatic assays; aseptic techniques, culturing, staining, and biochemical testing; UPLC, SPE, liquid-liquid extraction; distillation, chromatography, and reaction optimization.</p>
+    </div>
+
+    <div class="skills-block">
+      <h3>Certifications</h3>
+      <p style="line-height:1.8;">
+        Level 1 TOT of Bioinformatics (OmicsLogic) — series covering Transcriptomics, Bioinformatics for Infectious Disease, Designing a Bioinformatics Research Project, Genomics, Bytes and Molecules, Introduction to Bioinformatics, Project: Ebolavirus Deadly Mutations, Project: COVID-19 Origin &amp; Pathogenesis of SARS-CoV-2, Project: Spodoptera frugiperda.<br>
+        Data Science for Everyone; Introduction to R (DataCamp).<br>
+        Exploring the Relationship Between Two Eukaryotic Genomes Using the Comparative Genome Viewer; An Introduction to PubChem for Life Science (NCBI).
+      </p>
+    </div>
+
+  </div><!-- /card -->
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Dana Al Rousan</p>
+</footer>
+
+<script>
+function toggleExp(btn) {
+  var ul = btn.nextElementSibling;
+  var open = ul.classList.toggle("open");
+  btn.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", open);
+  btn.querySelector(".arrow").textContent = open ? "▼" : "▶";
+  btn.childNodes[1].textContent = open ? " Hide" : " Show work";
+}
+
+function closePoster(e) {
+  if (e.target === document.getElementById("posterOverlay")) {
+    document.getElementById("posterOverlay").classList.remove("open");
+  }
+}
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") document.getElementById("posterOverlay").classList.remove("open");
+});
+</script>
+
+</body>
+</html>
