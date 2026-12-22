@@ -457,3 +457,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
   .header-inner { padding-inline:4px; }
   .site-nav a { padding-inline:4px; }
 }
+
+/* AMIA volunteer service */
+.service-home { display:block; font-size:.925rem; line-height:1.6; color:var(--link); margin:3px 0; }
+.service-home:focus-visible { outline:2px solid var(--link); outline-offset:2px; }
+.service-event { line-height:1.4; font-size:1.07rem; color:var(--text); }
+.service-location { margin:5px 0 16px; color:var(--light); font-size:.925rem; }
+.service-photo { padding:0; display:block; border:0; background:transparent; width:100%; cursor:zoom-in; }
+.service-photo img { width:100%; height:auto; border-radius:4px; }
+#amia-photo-view { width:min(1700px,96vw); max-width:96vw; max-height:96vh; border:0; border-radius:6px; padding:0; margin:auto; color:var(--text); background:white; }
+#amia-photo-view::backdrop { background:rgba(12,18,30,.78); }
+.amia-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; font-size:.925rem; }
+.amia-tools button {padding:5px 11px; font:inherit;}
+.amia-large { overflow:auto; max-height:calc(94vh - 80px); overscroll-behavior:contain; }
+.amia-large img { width:100%; height:auto; cursor:zoom-in; }
+.amia-large img.expanded {width:1672px; max-width:none;cursor:zoom-out;}
+body:has(#amia-photo-view[open]) {overflow:hidden;}
+@media (max-width:640px) { .amia-tools {font-size:.875rem;gap:8px;} }

@@ -159,7 +159,7 @@
       </div>
       <div class="update-item">
         <time class="update-date" datetime="2026-11">2026-11</time>
-        <span class="update-text">Attended the AMIA 2026 Annual Symposium in Dallas, Texas, as a student volunteer</span>
+        <span class="update-text">Served as a <a href="#amia-volunteer">Student Volunteer at the AMIA 2026 Annual Symposium</a> in Dallas, Texas</span>
       </div>
       <div class="update-item">
         <time class="update-date" datetime="2026-09">2026-09</time>
@@ -198,6 +198,23 @@
       </div>
     </div>
   </div>
+
+  <section class="card content-section" id="amia-volunteer" aria-labelledby="service-heading">
+    <h2 class="section-heading" id="service-heading">Volunteer Experience</h2>
+    <h3 class="service-event">Student Volunteer · AMIA 2026 Annual Symposium</h3>
+    <p class="service-location">American Medical Informatics Association<br><time datetime="2026-11">November 2026</time> · Dallas, Texas</p>
+    <button id="amia-expand" class="service-photo" type="button" aria-haspopup="dialog" aria-controls="amia-photo-view" aria-label="Enlarge the AMIA 2026 symposium collage">
+      <img src="AMIA-2026-Student-Volunteer.webp" alt="Dana Al Rousan’s Student Volunteer badge, the AMIA symposium stage, a panel on genomics in electronic health records, and Mentoring Circles in Dallas." width="1672" height="941" loading="lazy">
+    </button>
+    <dialog id="amia-photo-view" aria-labelledby="amia-photo-title">
+      <div class="amia-tools">
+        <strong id="amia-photo-title">AMIA 2026 · Dallas</strong>
+        <div><button class="asset-link" id="amia-zoom" type="button" aria-pressed="false">Zoom in</button>
+        <button class="asset-link" id="amia-close" type="button">Close</button></div>
+      </div>
+      <div class="amia-large" tabindex="0"></div>
+    </dialog>
+  </section>
 
   <!-- Research Overview -->
   <div class="card content-section">
@@ -434,5 +451,34 @@ document.addEventListener("keydown", function(e) {
 });
 </script>
 
+<script>
+(function () {
+  const viewer = document.getElementById('amia-photo-view');
+  const trigger = document.getElementById('amia-expand');
+  const picture = trigger.querySelector('img');
+  const stage = viewer.querySelector('.amia-large');
+  const zoom = document.getElementById('amia-zoom');
+  const close = document.getElementById('amia-close');
+  const enlarged = picture.cloneNode(false);
+  enlarged.loading = 'eager';
+  function changeScale(zoomed) {
+    enlarged.classList.toggle('expanded', zoomed);
+    zoom.textContent = zoomed ? 'Fit width' : 'Zoom in';
+    zoom.setAttribute('aria-pressed', String(zoomed));
+  }
+  trigger.addEventListener('click', () => {
+    stage.replaceChildren(enlarged);
+    changeScale(false);
+    viewer.showModal();
+    stage.scrollTo(0,0);
+    close.focus();
+  });
+  close.addEventListener('click', () => viewer.close());
+  zoom.addEventListener('click', () => changeScale(!enlarged.classList.contains('expanded')));
+  enlarged.addEventListener('click', () => zoom.click());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  window.addEventListener('hashchange', () => { if (viewer.open) viewer.close(); });
+})();
+</script>
 </body>
 </html>
