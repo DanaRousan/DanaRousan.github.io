@@ -15,7 +15,7 @@
     }
     .exp-bullets.open { display: block; }
     .exp-bullets li {
-      font-size: .83rem;
+      font-size: .94rem;
       color: #4a4f5e;
       line-height: 1.7;
       padding: 4px 0 4px 14px;
@@ -30,8 +30,8 @@
       color: #b8bdc9;
     }
     .exp-toggle {
-      font-size: .74rem;
-      color: #8a909f;
+      font-size: .875rem;
+      color: var(--light);
       cursor: pointer;
       border: none;
       background: none;
@@ -85,7 +85,7 @@
     }
     .poster-close {
       font-size: 1.2rem;
-      color: #8a909f;
+      color: var(--light);
       cursor: pointer;
       border: none;
       background: none;
@@ -128,7 +128,7 @@
     <a class="site-name" href="index.html">Dana Al Rousan</a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html">Home</a>
-      <a href="profile.html" class="active">Research Profile</a>
+      <a href="profile.html" class="active" aria-current="page">Research Profile</a>
       <a href="projects.html">Projects</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -139,8 +139,32 @@
 
   <!-- Recent Updates -->
   <div class="card content-section">
-    <h2 class="section-heading">Recent Updates</h2>
+    <h1 class="section-heading" id="updates">Recent Updates</h1>
     <div class="update-list">
+      <div class="update-item">
+        <time class="update-date" datetime="2026-12">2026-12</time>
+        <span class="update-text">Presented a <a href="projects.html#unicure">poster reviewing UniCure and related models</a> at the McWilliams School of Biomedical Informatics at UTHealth Houston</span>
+      </div>
+      <div class="update-item">
+        <time class="update-date" datetime="2026-12">2026-12</time>
+        <span class="update-text">Presented <a href="projects.html#oncoshift">OncoShift-Bench</a> as poster P310 at IEEE BIBM 2026 in Dallas, Texas</span>
+      </div>
+      <div class="update-item">
+        <time class="update-date" datetime="2026-11">2026-11</time>
+        <span class="update-text">Coauthored <a href="https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag1214/9103991">FusionGDB 3.0</a>, published in <em>Nucleic Acids Research</em> · <a href="https://compbio.uth.edu/FusionGDB/">Explore the database</a></span>
+      </div>
+      <div class="update-item">
+        <time class="update-date" datetime="2026-11">2026-11</time>
+        <span class="update-text">IEEE BIBM 2026 accepted my <a href="projects.html#oncoshift">OncoShift-Bench</a> poster paper for publication in the conference proceedings</span>
+      </div>
+      <div class="update-item">
+        <time class="update-date" datetime="2026-11">2026-11</time>
+        <span class="update-text">Attended the AMIA 2026 Annual Symposium in Dallas, Texas, as a student volunteer</span>
+      </div>
+      <div class="update-item">
+        <time class="update-date" datetime="2026-09">2026-09</time>
+        <span class="update-text">Began working with the <a href="#md-anderson">Kwong and Korkut labs</a> at MD Anderson Cancer Center as a Graduate Research Assistant</span>
+      </div>
       <div class="update-item">
         <span class="update-date">2026-03</span>
         <span class="update-text">Presented Phenome-First rare disease detection framework using Epic Cosmos</span>
@@ -178,8 +202,8 @@
   <!-- Research Overview -->
   <div class="card content-section">
     <h2 class="section-heading">Research Overview</h2>
-    <p style="font-size:.9rem; color:#4a4f5e; line-height:1.78; max-width:640px;">
-      I'm an M.S. student in Biomedical Informatics at UTHealth Houston, and my work sits at the intersection of biology, data, and medicine. With a background in molecular biology, pharmacy, and computational research, I'm especially interested in how we can turn complex biological and clinical data into insights that are both scientifically meaningful and clinically useful. What motivates me most is bridging biological knowledge with real-world health data to support precision medicine and translational research.
+    <p style="font-size:1rem; color:#4a4f5e; line-height:1.78; max-width:640px;">
+      My background in pharmacy and microbiology shapes the questions I ask about cancer. Can a model trained in one patient group predict outcomes in another? Which differences in gene expression reflect the cells present in a tumor? At UTHealth Houston and MD Anderson, I study these questions through external validation of prediction models, spatial transcriptomics, and biomedical data integration.
     </p>
   </div>
 
@@ -191,7 +215,7 @@
       <div class="edu-inst-abbr">UTHealth<br>Houston</div>
       <div>
         <p class="edu-degree">M.S. Biomedical Informatics, Research Track</p>
-        <p class="edu-inst">UTHealth Houston · School of Biomedical Informatics</p>
+        <p class="edu-inst">UTHealth Houston · McWilliams School of Biomedical Informatics</p>
         <p class="edu-location">@Houston, TX, USA</p>
         <p class="edu-dates">Present</p>
         <p class="edu-award">James Turley Endowed Scholarship for Global Health Award</p>
@@ -221,13 +245,35 @@
   <div class="card content-section">
     <h2 class="section-heading">Research &amp; Teaching Experience</h2>
 
+    <div class="exp-entry" id="md-anderson">
+      <div class="exp-dates">Sep 2026 – Present</div>
+      <div>
+        <p class="exp-org">MD Anderson Cancer Center</p>
+        <p class="exp-title">Graduate Research Assistant · Kwong Lab &amp; Korkut Lab</p>
+        <p class="exp-location">Houston, TX, USA</p>
+        <p class="exp-work"><strong>Kwong Lab</strong> · I analyze <a href="projects.html#xenium">Xenium spatial transcriptomics</a> data from cholangiocarcinoma tissue and build single-cell references to identify cell types.</p>
+        <p class="exp-work"><strong>Korkut Lab</strong> · I analyze <a href="projects.html#sequencing">whole-exome and RNA sequencing</a> data and work on <a href="projects.html#data-integration">biomedical data integration</a>.</p>
+      </div>
+    </div>
+
+    <div class="exp-entry" id="directed-study">
+      <div class="exp-dates">Jan–May 2026</div>
+      <div>
+        <p class="exp-org">UTHealth Houston</p>
+        <p class="exp-title">Directed Study in Structural Bioinformatics · Dr. Pora Kim’s Bioinformatics Lab</p>
+        <p class="exp-location">Houston, TX, USA</p>
+        <p class="exp-work">I studied modeled 3D structures of <a href="projects.html#kinase-fusions">human kinase fusion proteins</a> to assess how gene fusions could affect protein function.</p>
+      </div>
+    </div>
+
     <!-- MD Anderson -->
     <div class="exp-entry">
       <div class="exp-dates">Jul–Dec 2025</div>
       <div>
         <p class="exp-org">MD Anderson Cancer Center</p>
         <p class="exp-title">Graduate Research Assistant · Kwong Lab</p>
-        <p class="exp-location">@Houston, TX, USA</p>
+        <p class="exp-location">Houston, TX, USA</p>
+        <p class="exp-work">I supported cell culture, CRISPR experiments, and Western blotting in the Kwong Lab.</p>
       </div>
     </div>
 
@@ -328,7 +374,7 @@
 
     <div class="skills-block">
       <h3>Analytics &amp; Programming</h3>
-      <p>Python, SQL; PyTorch / TensorFlow; data preprocessing, model training &amp; evaluation (ROC-AUC, F1); NGS data formats (FASTQ/BAM/VCF); RNA-seq analysis; structural bioinformatics (AlphaFold3, PyMOL), RMSD/structure comparison; reproducible workflows; Tableau dashboards.</p>
+      <p>Python, R, SQL; PyTorch / TensorFlow; data preprocessing, model training &amp; evaluation (ROC-AUC, F1); NGS data formats (FASTQ/BAM/VCF); RNA-seq analysis; structural bioinformatics (AlphaFold3, PyMOL), RMSD/structure comparison; reproducible workflows; Tableau dashboards.</p>
     </div>
 
     <div class="skills-block">
@@ -338,7 +384,7 @@
 
     <div class="skills-block">
       <h3>Molecular Biology &amp; Genomics</h3>
-      <p>RNA/DNA extraction &amp; quantification (Nanodrop, Qubit-4); real-time RT-PCR, gene expression analysis, conventional/multiplex/gradient/reverse/reverse-transcription PCR; pathogen diagnosis; primer design; Sanger sequencing; Oxford Nanopore sequencing; cloning; cell line work; western blot.</p>
+      <p>RNA/DNA extraction &amp; quantification (Nanodrop, Qubit-4); real-time RT-PCR, gene expression analysis, conventional, multiplex, gradient, and reverse transcription PCR; pathogen diagnosis; primer design; Sanger sequencing; Oxford Nanopore sequencing; cloning; cell line work; western blot.</p>
     </div>
 
     <div class="skills-block">
@@ -374,8 +420,7 @@ function toggleExp(btn) {
   var open = ul.classList.toggle("open");
   btn.classList.toggle("open", open);
   btn.setAttribute("aria-expanded", open);
-  btn.querySelector(".arrow").textContent = open ? "▼" : "▶";
-  btn.childNodes[1].textContent = open ? " Hide" : " Show work";
+  btn.lastChild.textContent = open ? " Hide work" : " Show work";
 }
 
 function closePoster(e) {

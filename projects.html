@@ -82,7 +82,7 @@
     .file-modal-close:hover { background: #f4f5f7; color: #0f1117; }
 
     .file-modal-body {
-      flex: 1;
+      height:min(74vh, 800px);
       overflow: hidden;
       background: #f4f5f7;
     }
@@ -90,7 +90,7 @@
     .file-modal-body iframe {
       width: 100%;
       height: 100%;
-      min-height: 560px;
+      min-height: 0;
       border: none;
       display: block;
     }
@@ -99,7 +99,7 @@
     .file-modal-body .nb-wrap {
       width: 100%;
       height: 100%;
-      min-height: 560px;
+      min-height: 0;
       overflow: auto;
       background: #fff;
       padding: 24px 32px;
@@ -129,13 +129,21 @@
     }
 
     .nb-cell { margin-bottom: 20px; }
+    @media (max-width: 640px) {
+      .file-overlay {padding: 8px}
+      .file-modal-header {padding: 10px 12px; flex-wrap: wrap; gap: 8px}
+      .file-modal-title {min-width: 100%; max-height: 12vh; overflow: auto}
+      .file-modal-actions {width:100%; justify-content:space-between}
+      .file-modal-body {height:62vh}
+      .file-modal-body .nb-wrap {padding:16px}
+    }
   </style>
 </head>
 <body>
 
 <!-- ── File Viewer Modal ── -->
 <div class="file-overlay" id="fileOverlay" onclick="closeModal(event)">
-  <div class="file-modal" id="fileModal">
+  <div class="file-modal" id="fileModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="file-modal-header">
       <span class="file-modal-title" id="modalTitle"></span>
       <div class="file-modal-actions">
@@ -155,7 +163,7 @@
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="profile.html">Research Profile</a>
-      <a href="projects.html" class="active">Projects</a>
+      <a href="projects.html" class="active" aria-current="page">Projects</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
@@ -164,107 +172,206 @@
 <main class="page-wrap">
 
   <div class="card">
-    <h1 style="font-size:1.1rem; font-weight:700; margin-bottom:4px; letter-spacing:-.01em; color:#0f1117;">Projects</h1>
-    <p style="font-size:.84rem; color:#8a909f; margin-bottom:28px;">Computational biology, bioinformatics, and clinical AI.</p>
+    <h1 class="projects-title">Projects</h1>
+    <p class="projects-subtitle">Computational biology, bioinformatics, and clinical AI.</p>
+    <nav class="project-index" aria-label="Project sections">
+      <a href="#recent">Recent</a>
+      <a href="#ongoing">Ongoing</a>
+      <a href="#finished">Finished</a>
+      <a href="#earlier">Earlier research</a>
+    </nav>
 
-    <!-- ── ONGOING ── -->
-    <h2 class="projects-group-heading">Ongoing projects</h2>
+    <h2 class="projects-group-heading" id="recent">Recent projects</h2>
+    <article class="project-entry" id="oncoshift">
+      <h3 class="project-title">OncoShift-Bench: Independent-Cohort Evaluation of Transcriptomic Foundation Models Across Cancers</h3>
+      <p class="project-dates">December 2026 · IEEE International Conference on Bioinformatics and Biomedicine (BIBM) · Dallas, TX · Poster P310</p>
+      <ul class="project-summary">
+        <li>I compared Geneformer, BulkFormer, and GeneICL with conventional survival models in 1,304 patients across six lung cancer, pancreatic cancer, and glioblastoma cohorts. None significantly outperformed the selected conventional model after correction for multiple comparisons.</li>
+        <li>In a separate breast cancer study, I tested HER2 classification in 3,151 patients held out from training. BulkFormer achieved an AUROC of 0.804, compared with 0.919 for the conventional model.</li>
+      </ul>
+      <div class="asset-links">
+        <a class="asset-link" href="OncoShift-Bench-BIBM-2026.pdf" data-viewer="pdf" data-title="OncoShift-Bench · IEEE BIBM 2026" target="_blank" rel="noopener">View article (PDF)</a>
+      </div>
+    </article>
+
+    <article class="project-entry" id="fusiongdb">
+      <h3 class="project-title">FusionGDB 3.0: A Database of Human Gene Fusions</h3>
+      <p class="project-dates">November 2026 · <em>Nucleic Acids Research</em> · Coauthor</p>
+      <ul class="project-summary">
+        <li>I helped curate and validate data and contributed resources for FusionGDB 3.0. The database links 155,713 human gene fusions to their breakpoints and helps researchers examine how a fusion might contribute to cancer.</li>
+      </ul>
+      <div class="asset-links">
+        <a class="asset-link" href="https://academic.oup.com/nar/advance-article/doi/10.1093/nar/gkag1214/9103991">Read the article</a>
+        <a class="asset-link" href="https://compbio.uth.edu/FusionGDB/">Explore FusionGDB</a>
+      </div>
+    </article>
+
+    <article class="project-entry" id="unicure">
+      <h3 class="project-title">From Transcriptomic Perturbation Prediction to Personalized Cancer Therapy Prioritization: Evidence From UniCure and Related Models</h3>
+      <p class="project-dates">December 2026 · Review poster · McWilliams School of Biomedical Informatics, UTHealth Houston</p>
+      <ul class="project-summary">
+        <li>I reviewed seven studies, including the UniCure paper, to ask how well models predict changes in gene expression after drug treatment.</li>
+        <li>A model can predict post-treatment RNA levels accurately by reproducing the baseline. I examined how studies measured drug-induced changes and what evidence would be needed to show that a treatment ranking benefits patients.</li>
+      </ul>
+      <div class="asset-links">
+        <a class="asset-link" href="UniCure-Poster-2026.pdf" data-viewer="pdf" data-title="UniCure · Review poster" target="_blank" rel="noopener">View poster (PDF)</a>
+      </div>
+    </article>
+
+    <article class="project-entry" id="oncoconflict">
+      <h3 class="project-title">OncoConflict: Uncertainty-Aware Learning Under Cross-Modal Conflict in Multimodal Cancer Prediction</h3>
+      <p class="project-dates">2026 · Multimodal machine learning</p>
+      <ul class="project-summary">
+        <li>I developed and evaluated a framework for distinguishing uncertainty within a model from disagreement between data sources. For example, two inputs can each support a confident prediction yet point to different outcomes.</li>
+      </ul>
+    </article>
+
+    <h2 class="projects-group-heading" id="ongoing">Ongoing projects</h2>
+    <article class="project-entry" id="xenium">
+      <h3 class="project-title">Spatial Transcriptomics of Cholangiocarcinoma</h3>
+      <p class="project-dates">September 2026 – Present · Kwong Lab, MD Anderson Cancer Center</p>
+      <ul class="project-summary">
+        <li>I analyze Xenium data from cholangiocarcinoma tissue microarrays to study where different cell types occur in tumors. I check measurement quality and build a single-cell reference to help interpret the spatial data.</li>
+      </ul>
+    </article>
+
+    <article class="project-entry" id="data-integration">
+      <h3 class="project-title">Biomedical Data Integration</h3>
+      <p class="project-dates">September 2026 – Present · Korkut Lab, MD Anderson Cancer Center</p>
+      <ul class="project-summary">
+        <li>I harmonize clinical and molecular data across cancer studies.</li>
+      </ul>
+    </article>
+
+    <article class="project-entry" id="sequencing">
+      <h3 class="project-title">Whole-Exome and RNA Sequencing in Cancer</h3>
+      <p class="project-dates">September 2026 – Present · Korkut Lab, MD Anderson Cancer Center</p>
+      <ul class="project-summary">
+        <li>I review sequence variants and copy number changes alongside RNA expression profiles. I compare calls across tools and check sample quality before combining results.</li>
+      </ul>
+    </article>
 
     <!-- Project 1: RareLens -->
-    <div class="project-entry">
-      <p class="project-title">Ending the Diagnostic Odyssey: A 'Phenome-First' Approach to Early Detection of Rare Diseases using Epic Cosmos</p>
+    <article class="project-entry" id="rarelens">
+      <h3 class="project-title">Ending the Diagnostic Odyssey: A 'Phenome-First' Approach to Early Detection of Rare Diseases using Epic Cosmos</h3>
       <p class="project-dates">March 2026 – Present</p>
-      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+      <ul class="project-summary">
         <li>Phenome-first framework leveraging Epic Cosmos (300M+ patients) to identify pre-diagnostic phenotypic signatures of rare diseases including Myeloproliferative Neoplasms and Amyloidosis.</li>
         <li>Aims to shift from reactive diagnosis to proactive algorithmic surveillance, reducing the average 7-year diagnostic delay.</li>
         <li>Integrates Clinical Foundation Models, UMAP clustering, and HDBSCAN to isolate latent patient risk clusters from longitudinal EHR data.</li>
       </ul>
       <div class="asset-links">
-        <span class="asset-link" onclick="openPDF('ppt_rarelens.pdf','RareLens — Phenome-First Rare Disease Detection (PPT)')" style="cursor:pointer;">[PPT]</span>
-        <span class="asset-link" onclick="openPDF('proposal_rarelens.pdf','RareLens — Project Proposal')" style="cursor:pointer;">[Proposal]</span>
+        <a class="asset-link" data-viewer="pdf" href="ppt_rarelens.pdf" data-title="RareLens — Phenome-First Rare Disease Detection (PPT)">Slides</a>
+        <a class="asset-link" data-viewer="pdf" href="proposal_rarelens.pdf" data-title="RareLens — Project Proposal">Proposal</a>
       </div>
-    </div>
+    </article>
 
     <!-- Project 2: DKITE / NSCLC -->
-    <div class="project-entry">
-      <p class="project-title">Agentic AI: Evidence-Driven Genomic Reasoning Agent for Therapy-Resistance Inference in NSCLC</p>
+    <article class="project-entry" id="dkite">
+      <h3 class="project-title">Agentic AI: Evidence-Driven Genomic Reasoning Agent for Therapy-Resistance Inference in NSCLC</h3>
       <p class="project-dates">Spring 2026 – Present</p>
-      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+      <ul class="project-summary">
         <li>Prototype agentic RAG system linking EGFR, HER2, and MET genomic alterations to resistance mechanisms and clinical trial evidence.</li>
         <li>Built for molecular tumor board support — advisory only, read-only retrieval, no autonomous clinical decisions.</li>
         <li>Evaluated across safety, accuracy, groundedness, equity, robustness, and data privacy dimensions.</li>
       </ul>
       <div class="asset-links">
-        <span class="asset-link" onclick="openHTML('dkite_methodology.html','DKITE — Genomic Reasoning Agent for NSCLC Resistance')" style="cursor:pointer;">[DKITE Methodology]</span>
+        <a class="asset-link" data-viewer="html" href="dkite_methodology.html" data-title="DKITE — Genomic Reasoning Agent for NSCLC Resistance">DKITE Methodology</a>
         </div>
-    </div>
+    </article>
 
-    <!-- Project 3: Structural Bioinformatics -->
-    <div class="project-entry">
-      <p class="project-title">Directed Study: Structural Bioinformatics Research</p>
-      <p class="project-dates">Spring 2026 – Present</p>
-      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; list-style:disc;">
-        <li>Bioinformatics Lab of Dr. Pora Kim, UTHealth Houston.</li>
-        <li>Clinical impact inference of 1,400 human kinase fusion proteins from modeled 3D structures, integrating structural features with known oncogenic mechanisms to prioritize therapeutic candidates.</li>
+    <h2 class="projects-group-heading" id="finished">Finished projects</h2>
+    <article class="project-entry" id="kinase-fusions">
+      <h3 class="project-title">Directed Study: Structural Bioinformatics of Human Kinase Fusions</h3>
+      <p class="project-dates">January–May 2026 · Dr. Pora Kim’s Bioinformatics Lab, UTHealth Houston</p>
+      <ul class="project-summary">
+        <li>I examined modeled 3D structures from a collection of about 1,400 human kinase fusion proteins. I used structural features and known cancer mechanisms to prioritize fusions for further investigation.</li>
       </ul>
-    </div>
-
-    <!-- ── FINISHED ── -->
-    <h2 class="projects-group-heading">Finished projects</h2>
+    </article>
 
     <!-- Project 4: MAPT -->
-    <div class="project-entry">
-      <p class="project-title">Predicting MAPT Genotype from Brain Imaging Endophenotypes</p>
+    <article class="project-entry" id="mapt">
+      <h3 class="project-title">Predicting MAPT Genotype from Brain Imaging Endophenotypes</h3>
       <p class="project-dates">Fall 2025</p>
-      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
-        <li>3D ResNet Convolutional Autoencoder (DeepENDOResNet) trained on OASIS-1 (1,196 scans: 635 healthy, 561 AD) to learn latent brain endophenotypes.</li>
+      <ul class="project-summary">
+        <li>3D ResNet Convolutional Autoencoder (DeepENDOResNet) trained on OASIS-1 (1,196 scans, including 635 healthy and 561 AD scans) to learn latent brain endophenotypes.</li>
         <li>Identified Phenotype #108 significantly elevated in AD (mean 11.2 vs 3.4, p&lt;0.05); validated against MAPT H1/H2 haplotype expression using Allen Human Brain Atlas spatial transcriptomics.</li>
         <li>Gene enrichment analysis identified PROS1 and A2M as top biological drivers beyond MAPT itself.</li>
       </ul>
       <div class="asset-links">
-        <span class="asset-link" onclick="openPDF('ppt_mapt.pdf','Predicting MAPT Genotype from Brain Imaging Endophenotypes (PPT)')" style="cursor:pointer;">[PPT]</span>
-        <span class="asset-link" onclick="openNotebook('codes_mapt.ipynb','Codes — MAPT Genotype Prediction')" style="cursor:pointer;">[Codes]</span>
+        <a class="asset-link" data-viewer="pdf" href="ppt_mapt.pdf" data-title="Predicting MAPT Genotype from Brain Imaging Endophenotypes (PPT)">Slides</a>
+        <a class="asset-link" data-viewer="notebook" href="codes_mapt.ipynb" data-title="Codes — MAPT Genotype Prediction">Notebook</a>
       </div>
-    </div>
+    </article>
 
     <!-- Project 5: Alzheimer's Microglia -->
-    <div class="project-entry">
-      <p class="project-title">Convergent Mechanisms of Viral Inflammation and Oxidative Stress in Alzheimer's Disease Microglia</p>
+    <article class="project-entry" id="microglia">
+      <h3 class="project-title">Convergent Mechanisms of Viral Inflammation and Oxidative Stress in Alzheimer's Disease Microglia</h3>
       <p class="project-dates">Fall 2025</p>
-      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+      <ul class="project-summary">
         <li>Transcriptomic and pathway analysis of 240,000 single-cell transcriptomes from the SEA-AD cohort (84 donors, 10 brain regions).</li>
         <li>Identified a distinct Viral-DAM (Cluster 13) defined by IFI44L, STAT1, ISG15 — significantly expanded in dementia donors — suggesting a "sterile viral mimicry" mechanism in AD neuroinflammation.</li>
-        <li>Reported significant global upregulation of oxidative stress in AD microglia (P = 0.0008, 1.35-fold increase), validated across housekeeping controls.</li>
+        <li>Reported significant global upregulation of oxidative stress in AD microglia (P = 0.0008), validated across housekeeping controls.</li>
       </ul>
       <div class="asset-links">
-        <span class="asset-link" onclick="openNotebook('codes_alzheimer.ipynb','Codes — Alzheimer\'s Disease Microglia Analysis')" style="cursor:pointer;">[Codes]</span>
-        <span class="asset-link" onclick="openPDF('poster_alzheimer.pdf','Poster — Convergent Mechanisms of Viral Inflammation and Oxidative Stress in AD Microglia')" style="cursor:pointer;">[Poster]</span>
+        <a class="asset-link" data-viewer="notebook" href="codes_alzheimer.ipynb" data-title="Codes — Alzheimer's Disease Microglia Analysis">Notebook</a>
+        <a class="asset-link" data-viewer="pdf" href="poster_alzheimer.pdf" data-title="Poster — Convergent Mechanisms of Viral Inflammation and Oxidative Stress in AD Microglia">Poster</a>
       </div>
-    </div>
+    </article>
 
     <!-- Project 6: AlphaFold3 HA -->
-    <div class="project-entry">
-      <p class="project-title">Post-Translational Modifications Aware AlphaFold3 Workflow for Cross-Subtype HA Antibody Evaluation</p>
+    <article class="project-entry" id="antibodies">
+      <h3 class="project-title">Post-Translational Modifications Aware AlphaFold3 Workflow for Cross-Subtype HA Antibody Evaluation</h3>
       <p class="project-dates">Fall 2025</p>
-      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; list-style:disc;">
+      <ul class="project-summary">
         <li>Enhanced AlphaFold3 pipeline incorporating PTM states into structural predictions of influenza hemagglutinin (HA).</li>
         <li>Enabled more accurate evaluation of broadly neutralizing antibody binding across viral subtypes using RMSD-based structure comparison.</li>
       </ul>
-    </div>
+    </article>
 
     <!-- Project 7: Precision Medicine / Fleming -->
-    <div class="project-entry">
-      <p class="project-title">Precision Medicine &amp; EHR Integration</p>
+    <article class="project-entry" id="ehr">
+      <h3 class="project-title">Precision Medicine &amp; EHR Integration</h3>
       <p class="project-dates">Spring 2025</p>
-      <ul style="font-size:.84rem; color:#4a4f5e; line-height:1.68; padding-left:16px; margin-bottom:12px; list-style:disc;">
+      <ul class="project-summary">
         <li>Systematic literature review (1,134 articles screened, 6 included; Modified GRADE) on integrating genomic data into EHRs and clinical decision support systems.</li>
         <li>Synthesized evidence on pharmacogenomics implementation frameworks, standardization challenges, and precision medicine equity considerations.</li>
         <li>Presented findings as a research poster at BMI 5300: Introduction to Biomedical Informatics, UTHealth Houston, Spring 2025.</li>
       </ul>
       <div class="asset-links">
-        <span class="asset-link" onclick="openPDF('poster_precision_medicine.pdf','Poster — Precision Medicine &amp; EHR Integration')" style="cursor:pointer;">[Poster]</span>
+        <a class="asset-link" data-viewer="pdf" href="poster_precision_medicine.pdf" data-title="Poster — Precision Medicine &amp; EHR Integration">Poster</a>
       </div>
-    </div>
+    </article>
+
+    <h2 class="projects-group-heading" id="earlier">Earlier research</h2>
+    <article class="project-entry" id="nanopore">
+      <h3 class="project-title">Respiratory Pathogen Detection and Viral Genome Sequencing</h3>
+      <p class="project-dates">2022 – 2024 · BioTrust Lab, Jordan</p>
+      <ul class="project-summary">
+        <li>I compared viral sequences to identify conserved regions for detection and variable regions for tracking lineages. This work informed the design of a targeted Oxford Nanopore panel.</li>
+        <li>I helped design a rotavirus whole-genome sequencing study, optimized respiratory virus detection in samples with low viral loads, and conducted gene expression studies.</li>
+      </ul>
+    </article>
+
+    <article class="project-entry" id="wound-dressing">
+      <h3 class="project-title">Chitosan and Titanium Dioxide Films for Wound Dressings</h3>
+      <p class="project-dates">2018 – 2020 · Jordan University of Science and Technology · Published in 2023</p>
+      <ul class="project-summary">
+        <li>I helped design the study and optimize and test a chitosan film containing titanium dioxide nanoparticles as a wound dressing.</li>
+      </ul>
+      <div class="asset-links">
+        <a class="asset-link" href="https://pubmed.ncbi.nlm.nih.gov/37702176/">Read on PubMed</a>
+      </div>
+    </article>
+
+    <article class="project-entry" id="pharmacy">
+      <h3 class="project-title">Microbiology, Medicinal Chemistry, and Drug Delivery</h3>
+      <p class="project-dates">2018 – 2020 · College of Pharmacy, Jordan University of Science and Technology</p>
+      <ul class="project-summary">
+        <li>I worked on antibiotic resistance transmission among Enterobacteriaceae and on the synthesis and evaluation of SMYD3 inhibitors.</li>
+        <li>Other projects included mesalamine–chitosan conjugates for extended drug delivery to the colon and measurements of steroid hormones in wastewater in Jordan.</li>
+      </ul>
+    </article>
 
   </div><!-- /card -->
 
@@ -276,37 +383,42 @@
 
 <script>
 /* ── Modal helpers ── */
-function openPDF(file, title) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalDownload').href = file;
-  document.getElementById('modalDownload').download = file;
-  document.getElementById('modalBody').innerHTML =
-    '<iframe src="' + file + '" title="' + title + '"></iframe>';
-  document.getElementById('fileOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
+let opener;
+const overlay = document.getElementById('fileOverlay');
+const closeButton = overlay.querySelector('.file-modal-close');
+const download = document.getElementById('modalDownload');
+const viewerBody = document.getElementById('modalBody');
+let request;
+document.querySelectorAll('a[data-viewer]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+    if (a.dataset.viewer === 'pdf' && (window.matchMedia('(max-width: 640px)').matches || navigator.pdfViewerEnabled === false)) return;
+    e.preventDefault();
+    opener = a;
+    const file = a.getAttribute('href');
+    const title = a.dataset.title || a.closest('article').querySelector('h3').textContent;
+    document.getElementById('modalTitle').textContent = title;
+    download.href = file;
+    download.download = file;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+    if (a.dataset.viewer === 'notebook') {
+      openNotebook(file);
+    } else {
+      const frame = document.createElement('iframe');
+      frame.src = file;
+      frame.title = title;
+      viewerBody.replaceChildren(frame);
+    }
+  });
+});
 
-function openHTML(file, title) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalDownload').href = file;
-  document.getElementById('modalDownload').download = file;
-  document.getElementById('modalBody').innerHTML =
-    '<iframe src="' + file + '" title="' + title + '"></iframe>';
-  document.getElementById('fileOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function openNotebook(file, title) {
-  document.getElementById('modalTitle').textContent = title;
-  document.getElementById('modalDownload').href = file;
-  document.getElementById('modalDownload').download = file;
-
-  var body = document.getElementById('modalBody');
-  body.innerHTML = '<div class="nb-wrap"><p style="font-size:.82rem;color:#6b7280;margin-bottom:16px;">Loading notebook…</p></div>';
-  document.getElementById('fileOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-
-  fetch(file)
+function openNotebook(file) {
+  request = new AbortController();
+  const body = viewerBody;
+  body.innerHTML = '<div class="nb-wrap"><p>Loading notebook…</p></div>';
+  fetch(file, {signal: request.signal})
     .then(function(r){ return r.json(); })
     .then(function(nb){
       var cells = nb.cells || [];
@@ -322,7 +434,8 @@ function openNotebook(file, title) {
       });
       body.innerHTML = '<div class="nb-wrap">' + (html || '<p style="color:#6b7280;">No cell content found.</p>') + '</div>';
     })
-    .catch(function(){
+    .catch(function(error){
+      if (error.name === 'AbortError') return;
       body.innerHTML = '<div class="nb-wrap"><p style="font-size:.84rem;color:#6b7280;">Unable to render notebook inline. Use the Download button to open in Jupyter.</p></div>';
     });
 }
@@ -336,13 +449,26 @@ function closeModal(e) {
 }
 
 function closeModalDirect() {
-  document.getElementById('fileOverlay').classList.remove('open');
+  if (request) request.abort();
+  overlay.classList.remove('open');
+  if (opener) opener.focus();
   document.getElementById('modalBody').innerHTML = '';
   document.body.style.overflow = '';
 }
 
 document.addEventListener('keydown', function(e) {
+  if (!overlay.classList.contains('open')) return;
   if (e.key === 'Escape') closeModalDirect();
+  if (e.key === 'Tab') {
+    const last = viewerBody.querySelector('iframe') || closeButton;
+    if (e.shiftKey && document.activeElement === download) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      download.focus();
+    }
+  }
 });
 </script>
 

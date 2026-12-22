@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dana Al Rousan</title>
-  <meta name="description" content="Dana Al Rousan — M.S. Biomedical Informatics, UTHealth Houston." />
+  <meta name="description" content="Dana Al Rousan, M.S. student in Biomedical Informatics at UTHealth Houston and Graduate Research Assistant at MD Anderson Cancer Center. Cancer genomics, spatial transcriptomics and machine learning." />
   <link rel="stylesheet" href="styles.css" />
   <style>
     .home-profile { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:28px 32px; margin-bottom:20px; }
     .profile-name { font-size:1.25rem; font-weight:700; letter-spacing:-.02em; color:var(--text); margin-bottom:5px; }
-    .profile-affiliation { font-size:.88rem; color:var(--muted); margin-bottom:4px; }
-    .profile-meta { font-size:.8rem; color:var(--light); line-height:1.65; margin-bottom:16px; }
+    .profile-affiliation { font-size:1rem; color:var(--muted); margin-bottom:4px; }
+    .profile-meta { font-size:.9rem; color:var(--light); line-height:1.65; margin-bottom:16px; }
     .profile-social { display:flex; flex-wrap:wrap; gap:7px; }
     .hero-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px 32px 28px; margin-bottom:20px; }
     .hero-prefix { font-size:1.6rem; font-weight:700; letter-spacing:-.025em; color:var(--text); line-height:1.2; }
     .hero-rotating-wrap { font-size:1.6rem; font-weight:700; letter-spacing:-.025em; line-height:1.35; min-height:2.2em; display:flex; align-items:flex-start; flex-wrap:wrap; }
     .cursor { display:inline-block; width:2.5px; height:1em; margin-left:3px; vertical-align:text-bottom; animation:blink 1s step-end infinite; }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-    .hero-lead { font-size:.91rem; color:var(--muted); max-width:580px; line-height:1.78; margin-top:20px; }
+    .hero-lead { font-size:1rem; color:var(--muted); max-width:580px; line-height:1.78; margin-top:20px; }
     .tags-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px 28px; margin-bottom:20px; }
     .hero-tags { display:flex; flex-wrap:wrap; gap:7px; }
     .hero-tag { font-size:.74rem; color:var(--muted); border:1px solid var(--border); border-radius:3px; padding:3px 10px; background:var(--bg); transition:background .18s,color .18s,border-color .18s; cursor:default; user-select:none; }
@@ -69,7 +69,21 @@
       font-weight: 600;
       color: #1a2035;
     }
+    .hero-rotating-wrap { display:block; min-height:2.7em; }
+    .cursor[hidden] { display:none; }
+    .research-links { display:flex; flex-wrap:wrap; gap:5px 20px; margin-top:14px; }
+    .research-links a { font-size:.92rem; font-weight:600; color:var(--link); }
+    @media (max-width:640px) {
+      .home-profile, .hero-card, .tags-card {padding:20px 18px}
+      .hero-prefix, .hero-rotating-wrap {font-size:1.25rem}
+      .hero-rotating-wrap {min-height:4.05em}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .fade-in { opacity:1; transform:none; transition:none; }
+      .hero-rotating-wrap {min-height:0}
+    }
   </style>
+  <noscript><style>.fade-in { opacity:1;transform:none } .cursor,.viz-card {display:none}</style></noscript>
 </head>
 <body>
 
@@ -77,7 +91,7 @@
   <div class="header-inner">
     <a class="site-name" href="index.html">Dana Al Rousan</a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="index.html" class="active">Home</a>
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="profile.html">Research Profile</a>
       <a href="projects.html">Projects</a>
       <a href="contact.html">Contact</a>
@@ -88,27 +102,33 @@
 <main class="page-wrap">
 
   <div class="home-profile fade-in" id="el-profile">
-    <p class="profile-name">Dana Al Rousan</p>
-    <p class="profile-affiliation">M.S. Biomedical Informatics · UTHealth Houston</p>
+    <h1 class="profile-name">Dana Al Rousan</h1>
+    <p class="profile-affiliation">M.S. Biomedical Informatics · UTHealth Houston<br>
+      Graduate Research Assistant · MD Anderson Cancer Center</p>
     <p class="profile-meta">
       James Turley Endowed Scholar for Global Health<br>
       Member, American Medical Informatics Association (AMIA)<br>
-      Member, Healthcare Information and Management Systems Society (HIMSS)
+      Member, Healthcare Information and Management Systems Society (HIMSS)<br>
+      Member, Institute of Electrical and Electronics Engineers (IEEE)
     </p>
     <div class="profile-social">
       <a class="social-pill" href="mailto:dana.h.alrousan@uth.tmc.edu">Email</a>
       <a class="social-pill" href="https://linkedin.com/in/dana-rousan" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="social-pill" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a class="social-pill" href="https://github.com/DanaRousan" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 
   <div class="hero-card fade-in" id="el-heading">
     <div class="hero-prefix">I build</div>
     <div class="hero-rotating-wrap">
-      <span id="typed-text"></span><span class="cursor" id="cursor"></span>
+      <span id="typed-text"></span><noscript>benchmarks for cancer prediction models.</noscript><span class="cursor" id="cursor"></span>
     </div>
     <p class="hero-lead">
-      I am an M.S. student in Biomedical Informatics at UTHealth Houston. My interests include bioinformatics, health data science, and AI-enabled approaches for biomedical discovery.
+      I study how gene expression varies across tumors and how well cancer prediction models work in new patient groups. In the Kwong and Korkut labs at MD Anderson, I analyze spatial transcriptomics and sequencing data and integrate datasets across studies.
+    </p>
+    <p class="research-links">
+      <a href="projects.html#recent">Recent projects</a>
+      <a href="profile.html#updates">Recent updates</a>
     </p>
   </div>
 
@@ -143,10 +163,10 @@
 
 /* ── Typewriter ── */
 var lines=[
-  {text:"computational and data-driven approaches for genomics, transcriptomics, and precision medicine.",color:"#2d6be4"},
-  {text:"AI-enabled workflows to accelerate biomedical discovery.",color:"#7c3aed"},
-  {text:"scalable data science solutions for translational oncology.",color:"#0ea5a0"},
-  {text:"bioinformatics pipelines to decode complex molecular data.",color:"#d97706"}
+  {text:"benchmarks for cancer prediction models.",color:"#2d6be4"},
+  {text:"tools to study gene expression in tumors.",color:"#7c3aed"},
+  {text:"workflows for integrating biomedical data.",color:"#0ea5a0"},
+  {text:"workflows for analyzing protein structures.",color:"#d97706"}
 ];
 var tEl=document.getElementById("typed-text"),cEl=document.getElementById("cursor");
 var lI=0,cI=0,dI=false;
@@ -156,7 +176,13 @@ function tick(){
   if(!dI){tEl.textContent=c.text.slice(0,++cI);if(cI===c.text.length){dI=true;setTimeout(tick,2600);return;}setTimeout(tick,26);}
   else{tEl.textContent=c.text.slice(0,--cI);if(cI===0){dI=false;lI=(lI+1)%lines.length;setTimeout(tick,350);return;}setTimeout(tick,12);}
 }
-setTimeout(tick,500);
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  sc(0);
+  tEl.textContent = lines[0].text;
+  cEl.hidden = true;
+} else {
+  setTimeout(tick,500);
+}
 
 /* ── Fade-ins ── */
 [{id:"el-profile",delay:80},{id:"el-heading",delay:260},{id:"el-tags",delay:430},{id:"el-network",delay:600}]
@@ -194,7 +220,7 @@ var NODE_DEFS = [
   {id:"clin",   label:"Clinical Reasoning",         col:2, row:0.79, tip:"AI-assisted reasoning translates multi-omics signals into diagnostic flags, therapy recommendations, and resistance predictions."},
 
   /* OUTPUT */
-  {id:"rare",   label:"Rare Disease Detection",  col:4, row:0.22, tip:"Phenome-first analysis of Epic Cosmos shortens the average 7-year diagnostic odyssey by detecting rare disease signatures in real-world EHR data."},
+  {id:"rare",   label:"Rare Disease Detection",  col:4, row:0.22, tip:"My Epic Cosmos project looks for patterns in health records that could help identify rare diseases earlier."},
   {id:"ther",   label:"Therapy Resistance",      col:4, row:0.48, tip:"An agentic genomic reasoning system synthesizes variant evidence to infer resistance mechanisms in NSCLC, enabling adaptive treatment strategies."},
   {id:"prec",   label:"Precision Medicine",      col:4, row:0.74, tip:"Integrating EHR, genomics, and AI reasoning delivers precision medicine: the right intervention, for the right patient, at the right time."}
 ];
@@ -238,6 +264,7 @@ function build(){
   W   = card.clientWidth;
   H   = Math.round(W * 0.42);
   H   = Math.max(H,220); H=Math.min(H,360);
+  if (W < 460) H = 290;
   canvas.width  = W*DPR; canvas.height = H*DPR;
   canvas.style.width  = W+"px"; canvas.style.height = H+"px";
   ctx.scale(DPR,DPR);
@@ -245,6 +272,7 @@ function build(){
   /* Compute node positions */
   NODE_DEFS.forEach(function(d){
     var x = COL_X[d.col] * W;
+    x = Math.max(46, Math.min(W - 46, x));
     var y = (0.14 + d.row * 0.72) * H;
     nodes[d.id] = {
       id:d.id, label:d.label, tip:d.tip,
@@ -359,9 +387,9 @@ function draw(){
 
   /* ── Zone labels ── */
   ctx.font="700 9px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
-  ctx.letterSpacing="0.12em";
+  ctx.letterSpacing=W < 460 ? "0px" : "0.12em";
   ZONES.forEach(function(z,zi){
-    var x=z.nx*W;
+    var x=W < 460 ? [5,W/2,W-5][zi] : z.nx*W;
     var lines2=z.label.split("\n");
     var alpha = active ? 0.35 : 0.55;
     ctx.fillStyle="rgba(130,142,162,"+alpha+")";
@@ -476,7 +504,7 @@ function draw(){
     /* Node label */
     var labelAlpha = isActive?1 : isConn?0.85 : isIdle?0.78 : 0.3;
     var labelWeight= isActive||isConn ? "600" : "500";
-    var labelSize  = 9.5;
+    var labelSize  = W < 340 ? 8.5 : 9.5;
     ctx.font = labelWeight+" "+labelSize+"px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
     ctx.fillStyle="rgba(26,32,53,"+labelAlpha+")";
     ctx.textAlign="center";
